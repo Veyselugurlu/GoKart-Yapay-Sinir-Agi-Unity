@@ -1,0 +1,50 @@
+# ---- Unity generated folders (never commit) ----
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# ---- IDE / OS ----
+.vs/
+.vscode/
+.idea/
+*.csproj
+*.sln
+*.slnx
+*.suo
+*.user
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+.DS_Store
+Thumbs.db
+sysinfo.txt
+crashlytics-build.properties
+*.apk
+*.aab
+*.unitypackage
+__pycache__/
+*.pyc
+
+# ---- Course material from the instructor (not redistributed) ----
+/Dosyalar/
+
+# ---- Reports are submitted through the school system (contain the student number) ----
+/docs/**/*.docx
+/docs/**/*.pdf
+~$*
+
+# ---- Raw recordings written at runtime next to Assets (curated copies live in docs/week11/data) ----
+/TrainingData/
