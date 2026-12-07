@@ -133,7 +133,7 @@ Deneylerin aynı koşullarla tekrar edilebilmesi için veri, klavye yerine `Teac
 3. **Veri miktarı:** 1 turluk veriyle başarı normal başlangıçta %70'ten %37.5'e, zor başlangıçta %25'ten %5'e düştü.
 4. **Eski ağırlık güncellemesi:** MSE neredeyse aynı (0.0593 ve 0.0575), ama sürüş daha kötü (%57.5 ve %70). Bu kuralda en iyi epoch ortalama 330'da kaldı, sonraki epoch'larda hata iyileşmedi ve adaptive learning ağırlıkları geri yükledi.
 5. **Eski veri hazırlama beklenmedik biçimde başarılı oldu, ama kart yarı hızla gitti.** `Round(1) / 2 = 0.5` olduğu için gaz ve direksiyon komutları ±0.5'e iner. Ağ, eğitim verisinden geriye kalan 31 satırla eğitildi ve 3 turu ortalama 317 saniyede bitirdi; v2 ağları 175 saniyede bitiriyor. Bu başarının nedeni iki kontrol deneyiyle arandı:
-   - v2 ağlarının gazı yarıya indirildiğinde hiçbir test tamamlanmadı. Hız yarıya inerken dönüş hızı aynı kaldığı için kart her virajda fazla döndü.
+   - v2 ağlarının gazı yarıya indirildiğinde hiçbir test tamamlanmadı; 120 testin hepsi yoldan çıkmayla bitti. Hız yarıya inip dönüş hızı aynı kalınca kartın aynı direksiyon komutuyla çizdiği eğri iki kat keskinleşir.
    - v2 verisinden yalnızca düz satırlar atıldığında da hiçbir test tamamlanmadı.
 
    Yani başarı bu iki değişikliğin hiçbirinden tek başına gelmiyor. Gerçek nedeni bu deneylerle ayrıştırılamadı. Olası bir açıklama şu: eski yolda gaz ve direksiyon birlikte yarıya indiği için virajların eğriliği aynı kalıyor, kart ise aynı yolu iki kat daha fazla adımda ve daha sık düzeltme yaparak gidiyor.
