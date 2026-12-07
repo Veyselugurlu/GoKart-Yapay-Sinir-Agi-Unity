@@ -1,0 +1,433 @@
+{
+ "seeds": 10,
+ "conditions": {
+  "v2_clean3": {
+   "label": "v2, temiz veri (3 tur)",
+   "training_rows": [
+    8786.0,
+    60.3858
+   ],
+   "best_mse": [
+    0.0575,
+    0.0009
+   ],
+   "best_epoch": [
+    495.9,
+    4.8408
+   ],
+   "seconds_for_3_laps": [
+    174.6016,
+    1.7716
+   ],
+   "mean_throttle": 0.994,
+   "normal": {
+    "tests": 40,
+    "success_pct": 70.0,
+    "success_pct_per_seed": [
+     70.0,
+     48.3046
+    ],
+    "mean_laps": [
+     2.4506,
+     0.8733
+    ],
+    "ends": {
+     "laps_done": 28,
+     "no_progress": 2,
+     "off_road": 10
+    },
+    "seeds_all_success": 7
+   },
+   "hard": {
+    "tests": 80,
+    "success_pct": 25.0,
+    "success_pct_per_seed": [
+     25.0,
+     23.5702
+    ],
+    "mean_laps": [
+     0.8073,
+     1.282
+    ],
+    "ends": {
+     "off_road": 58,
+     "laps_done": 20,
+     "no_progress": 2
+    },
+    "seeds_all_success": 0
+   }
+  },
+  "v2_rec3": {
+   "label": "v2, toparlanma verisi (3 tur)",
+   "training_rows": [
+    8456.5,
+    52.0539
+   ],
+   "best_mse": [
+    0.0791,
+    0.0035
+   ],
+   "best_epoch": [
+    494.4,
+    4.3256
+   ],
+   "seconds_for_3_laps": [
+    174.6542,
+    2.4527
+   ],
+   "mean_throttle": 0.999,
+   "normal": {
+    "tests": 40,
+    "success_pct": 100.0,
+    "success_pct_per_seed": [
+     100.0,
+     0.0
+    ],
+    "mean_laps": [
+     3.0,
+     0.0
+    ],
+    "ends": {
+     "laps_done": 40
+    },
+    "seeds_all_success": 10
+   },
+   "hard": {
+    "tests": 80,
+    "success_pct": 100.0,
+    "success_pct_per_seed": [
+     100.0,
+     0.0
+    ],
+    "mean_laps": [
+     3.0,
+     0.0
+    ],
+    "ends": {
+     "laps_done": 80
+    },
+    "seeds_all_success": 10
+   }
+  },
+  "v2_clean1": {
+   "label": "v2, temiz veri (1 tur)",
+   "training_rows": [
+    2934.8,
+    42.9284
+   ],
+   "best_mse": [
+    0.059,
+    0.0016
+   ],
+   "best_epoch": [
+    498.3,
+    2.2632
+   ],
+   "seconds_for_3_laps": [
+    173.0473,
+    2.1812
+   ],
+   "mean_throttle": 0.991,
+   "normal": {
+    "tests": 40,
+    "success_pct": 37.5,
+    "success_pct_per_seed": [
+     37.5,
+     48.9473
+    ],
+    "mean_laps": [
+     1.4619,
+     1.2276
+    ],
+    "ends": {
+     "off_road": 25,
+     "laps_done": 15
+    },
+    "seeds_all_success": 3
+   },
+   "hard": {
+    "tests": 80,
+    "success_pct": 5.0,
+    "success_pct_per_seed": [
+     5.0,
+     12.0761
+    ],
+    "mean_laps": [
+     0.2477,
+     0.6678
+    ],
+    "ends": {
+     "off_road": 76,
+     "laps_done": 4
+    },
+    "seeds_all_success": 0
+   }
+  },
+  "legacy_data": {
+   "label": "eski veri hazırlama",
+   "training_rows": [
+    31.2,
+    1.8738
+   ],
+   "best_mse": [
+    0.0189,
+    0.0023
+   ],
+   "best_epoch": [
+    500.0,
+    0.0
+   ],
+   "seconds_for_3_laps": [
+    316.7211,
+    13.7217
+   ],
+   "mean_throttle": 0.511,
+   "normal": {
+    "tests": 40,
+    "success_pct": 100.0,
+    "success_pct_per_seed": [
+     100.0,
+     0.0
+    ],
+    "mean_laps": [
+     3.0,
+     0.0
+    ],
+    "ends": {
+     "laps_done": 40
+    },
+    "seeds_all_success": 10
+   },
+   "hard": {
+    "tests": 80,
+    "success_pct": 100.0,
+    "success_pct_per_seed": [
+     100.0,
+     0.0
+    ],
+    "mean_laps": [
+     3.0,
+     0.0
+    ],
+    "ends": {
+     "laps_done": 80
+    },
+    "seeds_all_success": 10
+   }
+  },
+  "legacy_ann": {
+   "label": "eski ağırlık güncellemesi",
+   "training_rows": [
+    8786.0,
+    60.3858
+   ],
+   "best_mse": [
+    0.0593,
+    0.0016
+   ],
+   "best_epoch": [
+    329.9,
+    204.3572
+   ],
+   "seconds_for_3_laps": [
+    171.7445,
+    2.3368
+   ],
+   "mean_throttle": 1.0,
+   "normal": {
+    "tests": 40,
+    "success_pct": 57.5,
+    "success_pct_per_seed": [
+     57.5,
+     50.0694
+    ],
+    "mean_laps": [
+     1.8821,
+     1.3309
+    ],
+    "ends": {
+     "off_road": 17,
+     "laps_done": 23
+    },
+    "seeds_all_success": 5
+   },
+   "hard": {
+    "tests": 80,
+    "success_pct": 15.0,
+    "success_pct_per_seed": [
+     15.0,
+     20.2416
+    ],
+    "mean_laps": [
+     0.535,
+     1.062
+    ],
+    "ends": {
+     "off_road": 68,
+     "laps_done": 12
+    },
+    "seeds_all_success": 0
+   }
+  },
+  "v2_clean3_half": {
+   "label": "v2, temiz veri (3 tur), yarı gaz",
+   "training_rows": [
+    8786.0,
+    60.3858
+   ],
+   "best_mse": [
+    0.0575,
+    0.0009
+   ],
+   "best_epoch": [
+    495.9,
+    4.8408
+   ],
+   "seconds_for_3_laps": null,
+   "mean_throttle": 0.497,
+   "normal": {
+    "tests": 40,
+    "success_pct": 0.0,
+    "success_pct_per_seed": [
+     0.0,
+     0.0
+    ],
+    "mean_laps": [
+     0.3404,
+     0.1862
+    ],
+    "ends": {
+     "off_road": 40
+    },
+    "seeds_all_success": 0
+   },
+   "hard": {
+    "tests": 80,
+    "success_pct": 0.0,
+    "success_pct_per_seed": [
+     0.0,
+     0.0
+    ],
+    "mean_laps": [
+     0.257,
+     0.2695
+    ],
+    "ends": {
+     "off_road": 80
+    },
+    "seeds_all_success": 0
+   }
+  },
+  "v2_turns_only": {
+   "label": "v2, yalnızca dönüş satırları",
+   "training_rows": [
+    1375.3,
+    12.437
+   ],
+   "best_mse": [
+    0.0461,
+    0.0067
+   ],
+   "best_epoch": [
+    498.1,
+    2.0248
+   ],
+   "seconds_for_3_laps": null,
+   "mean_throttle": 0.988,
+   "normal": {
+    "tests": 40,
+    "success_pct": 0.0,
+    "success_pct_per_seed": [
+     0.0,
+     0.0
+    ],
+    "mean_laps": [
+     0.1615,
+     0.1043
+    ],
+    "ends": {
+     "off_road": 40
+    },
+    "seeds_all_success": 0
+   },
+   "hard": {
+    "tests": 80,
+    "success_pct": 0.0,
+    "success_pct_per_seed": [
+     0.0,
+     0.0
+    ],
+    "mean_laps": [
+     0.0588,
+     0.1077
+    ],
+    "ends": {
+     "off_road": 80
+    },
+    "seeds_all_success": 0
+   }
+  }
+ },
+ "datasets": {
+  "clean3": {
+   "rows_per_run": [
+    8786.0,
+    60.3858
+   ],
+   "seconds_per_run": [
+    175.6999,
+    1.2077
+   ],
+   "swerves_per_run": [
+    0.0,
+    0.0
+   ],
+   "teacher_off_road_steps": 0,
+   "share_pct": {
+    "straight": 84.3,
+    "left": 4.8,
+    "right": 10.9
+   }
+  },
+  "rec3": {
+   "rows_per_run": [
+    8456.5,
+    52.0539
+   ],
+   "seconds_per_run": [
+    179.7619,
+    0.7613
+   ],
+   "swerves_per_run": [
+    28.2,
+    1.6865
+   ],
+   "teacher_off_road_steps": 0,
+   "share_pct": {
+    "straight": 74.6,
+    "left": 9.4,
+    "right": 15.9
+   }
+  },
+  "clean1": {
+   "rows_per_run": [
+    2934.8,
+    42.9284
+   ],
+   "seconds_per_run": [
+    58.676,
+    0.8586
+   ],
+   "swerves_per_run": [
+    0.0,
+    0.0
+   ],
+   "teacher_off_road_steps": 0,
+   "share_pct": {
+    "straight": 84.2,
+    "left": 5.0,
+    "right": 10.8
+   }
+  }
+ }
+}
