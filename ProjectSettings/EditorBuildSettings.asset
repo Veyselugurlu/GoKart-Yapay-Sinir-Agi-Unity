@@ -4,6 +4,12 @@
 EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
-  m_Scenes: []
+  m_Scenes:
+  - enabled: 1
+    path: Assets/GoKart/Scenes/GoKartFinal.unity
+    guid: ef061c3d0e40f53448b30d3fc27521e5
+  - enabled: 1
+    path: Assets/GoKart/Scenes/CollectData.unity
+    guid: 134c3a2c97c56fb4885b12504cfe4982
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0
