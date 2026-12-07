@@ -8,9 +8,9 @@ using UnityEngine;
 /// Runs one experiment step in a standalone build of the GoKartFinal scene, then quits. Does nothing without -mode.
 ///   -mode collect  -seed 3 -recovery 1 -laps 3 -data d.csv -out collect.csv
 ///        Kart + Drive driven by the TeacherDriver records d.csv (fresh file).
-///   -mode train    -seed 3 -data d.csv -weights w.txt -epochs 500 [-legacyData 1] [-legacyAnn 1] -out epochs.csv
+///   -mode train    -seed 3 -data d.csv -weights w.txt -epochs 500 [-legacyData 1] [-legacyAnn 1] [-dropStraight 1] -out epochs.csv
 ///        ANNKart trains on d.csv, writes w.txt and the MSE of every epoch.
-///   -mode test     -weights w.txt [-legacyData 1] [-startAt 0.25 -startOffset 10 -startYaw 30] -seconds 240 -laps 3 -out test.csv [-path path.csv]
+///   -mode test     -weights w.txt [-legacyData 1] [-throttleScale 0.5] [-startAt 0.25 -startOffset 10 -startYaw 30] -seconds 240 -laps 3 -out test.csv [-path path.csv]
 ///        A new session loads w.txt and drives (Load From File). Stops after the given laps, when the kart leaves
 ///        the road, when it makes no progress for 10 s, or at the time limit. -startAt places the kart on the centre
 ///        line (fraction of the lap); -startOffset moves it sideways (units, + is right) and -startYaw turns it (degrees).
@@ -34,6 +34,7 @@ public class GoKartExperiment : MonoBehaviour
         if (mode == null && frames == null) return;
 
         Time.captureDeltaTime = Time.fixedDeltaTime;
+        Application.runInBackground = true;  // a windowed recording must not pause when the window loses focus
         outPath = Str("-out");
         if (Str("-data") != null) KartSensors.TrainingDataOverride = Path.GetFullPath(Str("-data"));
         if (Str("-weights") != null) KartSensors.WeightsOverride = Path.GetFullPath(Str("-weights"));
@@ -91,6 +92,7 @@ public class GoKartExperiment : MonoBehaviour
         ann.seed = (int)Num("-seed", 42);
         ann.epochs = (int)Num("-epochs", 500);
         ann.legacyPipeline = Num("-legacyData", 0) > 0;
+        ann.dropStraightRows = Num("-dropStraight", 0) > 0;
 
         var csv = new StringBuilder("epoch,mse,alpha\n");
         ann.EpochFinished += (e, mse, alpha) => csv.Append($"{e},{mse.ToString("R", CultureInfo.InvariantCulture)},{alpha.ToString("R", CultureInfo.InvariantCulture)}\n");
@@ -112,6 +114,7 @@ public class GoKartExperiment : MonoBehaviour
         var ann = annKart.GetComponent<ANNDrive>();
         ann.loadFromFile = true;
         ann.legacyPipeline = Num("-legacyData", 0) > 0;
+        ann.throttleScale = Num("-throttleScale", 1);
 
         if (Str("-startAt") != null)
         {

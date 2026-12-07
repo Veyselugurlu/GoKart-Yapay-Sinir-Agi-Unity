@@ -31,13 +31,18 @@ CONDITIONS = {
     "v2_clean1": ("clean1", []),
     "legacy_data": ("clean3", ["-legacyData", "1"]),
     "legacy_ann": ("clean3", ["-legacyAnn", "1"]),
+    "v2_turns_only": ("clean3", ["-dropStraight", "1"]),
 }
+# Control: networks of an existing condition tested again at half throttle (the earlier rounding halves the throttle)
+TEST_ONLY = {"v2_clean3_half": ("v2_clean3", ["-throttleScale", "0.5"])}
 LABELS = {
     "v2_clean3": "v2, temiz veri (3 tur)",
     "v2_rec3": "v2, toparlanma verisi (3 tur)",
     "v2_clean1": "v2, temiz veri (1 tur)",
     "legacy_data": "eski veri hazırlama",
     "legacy_ann": "eski ağırlık güncellemesi",
+    "v2_clean3_half": "v2, temiz veri (3 tur), yarı gaz",
+    "v2_turns_only": "v2, yalnızca dönüş satırları",
 }
 
 # (name, start fraction of the lap, sideways offset, yaw)
@@ -70,11 +75,15 @@ def train(seed, cond):
 
 def test(seed, cond, start):
     name, frac, offset, yaw = start
-    extra = ["-legacyData", "1"] if "-legacyData" in CONDITIONS[cond][1] else []  # the network was trained on old-style inputs
+    if cond in TEST_ONLY:
+        trained, extra = TEST_ONLY[cond]
+    else:
+        trained = cond
+        extra = ["-legacyData", "1"] if "-legacyData" in CONDITIONS[cond][1] else []  # trained on old-style inputs
     out = RAW / f"test_{cond}_s{seed}_{name}.csv"
     if not out.exists():
         run(["-mode", "test", *extra,
-             "-weights", str(RAW / f"weights_{cond}_s{seed}.txt"),
+             "-weights", str(RAW / f"weights_{trained}_s{seed}.txt"),
              "-startAt", str(frac), "-startOffset", str(offset), "-startYaw", str(yaw),
              "-seconds", "600", "-laps", "3", "-out", str(out), "-path", str(RAW / f"path_{cond}_s{seed}_{name}.csv")],
             RAW / f"test_{cond}_s{seed}_{name}.log")
@@ -106,7 +115,7 @@ def main():
         print("collect done", flush=True)
         list(pool.map(lambda job: train(*job), [(s, c) for s in seeds for c in CONDITIONS]))
         print("train done", flush=True)
-        list(pool.map(lambda job: test(*job), [(s, c, st) for s in seeds for c in CONDITIONS for st in STARTS]))
+        list(pool.map(lambda job: test(*job), [(s, c, st) for s in seeds for c in [*CONDITIONS, *TEST_ONLY] for st in STARTS]))
         print("test done", flush=True)
 
     with open(DATA / "collect.csv", "w", newline="", encoding="utf-8") as f:
@@ -132,7 +141,7 @@ def main():
     with open(DATA / "tests.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["condition", "label", "seed", "start", "start_kind", "end", "laps", "seconds", "mean_abs_steer", "mean_throttle"])
-        for c in CONDITIONS:
+        for c in [*CONDITIONS, *TEST_ONLY]:
             for s in seeds:
                 for st in STARTS:
                     r = read_last(RAW / f"test_{c}_s{s}_{st[0]}.csv")

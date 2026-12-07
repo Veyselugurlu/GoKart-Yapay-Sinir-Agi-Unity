@@ -94,7 +94,7 @@ LightmapSettings:
     m_TrainingDataDestination: TrainingData
     m_LightProbeSampleCountMultiplier: 4
   m_LightingDataAsset: {fileID: 0}
-  m_LightingSettings: {fileID: 793396689}
+  m_LightingSettings: {fileID: 681396016}
 --- !u!196 &4
 NavMeshSettings:
   serializedVersion: 2
@@ -119,6 +119,53 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &295752934
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 295752936}
+  - component: {fileID: 295752935}
+  m_Layer: 0
+  m_Name: Experiment
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &295752935
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 295752934}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 187246e65d3916b4fb91aa3cd583642d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GoKartExperiment
+  kart: {fileID: 912675693}
+  annKart: {fileID: 1121218717}
+  followCamera: {fileID: 461982970}
+--- !u!4 &295752936
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 295752934}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &312744710
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -780,7 +827,7 @@ PrefabInstance:
       addedObject: {fileID: 1175050164}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 812a6c8b7c6a1094b8c3d4065333318a, type: 3}
---- !u!850595691 &793396689
+--- !u!850595691 &681396016
 LightingSettings:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1164,6 +1211,8 @@ MonoBehaviour:
   visibleDistance: 50
   terrain: {fileID: 1541183708}
   legacyPipeline: 0
+  dropStraightRows: 0
+  throttleScale: 1
   showInfo: 1
   throttle: 0
   steer: 0
@@ -1846,53 +1895,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 400090, guid: 812a6c8b7c6a1094b8c3d4065333318a, type: 3}
   m_PrefabInstance: {fileID: 476526636}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1986191840
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1986191842}
-  - component: {fileID: 1986191841}
-  m_Layer: 0
-  m_Name: Experiment
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1986191841
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1986191840}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 187246e65d3916b4fb91aa3cd583642d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GoKartExperiment
-  kart: {fileID: 912675693}
-  annKart: {fileID: 1121218717}
-  followCamera: {fileID: 461982970}
---- !u!4 &1986191842
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1986191840}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2104113320
 GameObject:
   m_ObjectHideFlags: 0
@@ -1994,4 +1996,4 @@ SceneRoots:
   - {fileID: 1121218721}
   - {fileID: 961186403}
   - {fileID: 2104113321}
-  - {fileID: 1986191842}
+  - {fileID: 295752936}

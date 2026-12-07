@@ -26,6 +26,10 @@ public class ANNDrive : MonoBehaviour
     [Header("Experiment only")]
     [Tooltip("Earlier data handling: rounding, && filter, duplicate removal, [0,1] targets")]
     public bool legacyPipeline = false;
+    [Tooltip("Control experiment: train only on rows where the driver was steering (what the && condition kept)")]
+    public bool dropStraightRows = false;
+    [Tooltip("Control experiment: the throttle the network chooses is multiplied by this (1 = unchanged)")]
+    [Range(0, 1)] public float throttleScale = 1f;
     public bool showInfo = true;
 
     bool trainingDone = false;
@@ -135,6 +139,11 @@ public class ANNDrive : MonoBehaviour
                                  .Select(r => new Sample { x = r.x, y = r.y }).ToList();
             Debug.Log($"Earlier data handling kept {rows.Count} rows");
         }
+        if (dropStraightRows)
+        {
+            rows = rows.Where(r => r.y[1] != 0).ToList();
+            Debug.Log($"Straight-driving rows removed, {rows.Count} rows left");
+        }
         if (rows.Count == 0) throw new InvalidDataException("No usable rows in " + path);
         return rows;
     }
@@ -223,7 +232,7 @@ public class ANNDrive : MonoBehaviour
 
         double t = outputs[0], r = outputs[1];
         if (legacyPipeline) { t = LegacyPipeline.MapFrom01(t); r = LegacyPipeline.MapFrom01(r); }
-        throttle = Mathf.Clamp((float)t, -1, 1);
+        throttle = Mathf.Clamp((float)t, -1, 1) * throttleScale;
         steer = Mathf.Clamp((float)r, -1, 1);
         KartSensors.Move(transform, throttle, steer, speed, rotationSpeed);
     }
